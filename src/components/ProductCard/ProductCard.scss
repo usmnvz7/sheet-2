@@ -1,0 +1,132 @@
+.product-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 10px;
+  transition: 0.3s;
+
+  &:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+  img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .price-box {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    .old-price { text-decoration: line-through; color: #888; font-size: 0.9rem; }
+    .new-price { color: #d32f2f; font-weight: bold; }
+  }
+
+  .view-btn {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    background: #1976d2;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-top: auto;
+  }
+}
+/* Контейнер-сетка */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  align-items: stretch; /* ВАЖНО: заставляет все карточки в ряду иметь одинаковую высоту */
+}
+
+/* Сама карточка */
+.product-card {
+  display: flex;
+  flex-direction: column; /* Вертикальное расположение */
+  height: 100%;           /* Занимает всю высоту ячейки */
+  border: 1px solid #eee;
+  padding: 15px;
+}
+
+/* Описание - это «резиновый» элемент */
+.product-description {
+  flex-grow: 1; /* Описание заполнит все пустое место, выталкивая кнопку вниз */
+}
+.product-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 3; /* Ограничит описание 3 строками */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+// Контейнер сетки
+.product-grid {
+  display: grid;
+  // minmax(250px, 1fr) автоматически подбирает ширину карточек
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  align-items: stretch; // Заставляет все элементы в ряду иметь одинаковую высоту
+}
+
+// Карточка товара
+.product-card {
+  display: flex;
+  flex-direction: column; // Располагаем элементы вертикально
+  height: 100%;           // Карточка занимает всю высоту ячейки сетки
+  border: 1px solid #ddd;
+  padding: 16px;
+}
+
+// Описание товара
+.product-description {
+  flex-grow: 1; // Растягивается, занимая всё пустое место
+  margin-bottom: 10px;
+}
+.product-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 3; // Ограничить 3 строками
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.product-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #f0f0f0;
+  transition: transform 0.3s, box-shadow 0.3s;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+  }
+
+  .product-img { height: 180px; object-fit: contain; margin-bottom: 15px; }
+
+  h3 { font-size: 18px; margin: 10px 0; color: #222; }
+
+  .product-description {
+    flex-grow: 1; // Растягивает блок, выталкивая кнопку вниз
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 15px;
+  }
+
+  .product-button {
+    margin-top: auto; // Кнопка всегда прижата к низу
+    background: #007bff;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    &:hover { background: #0056b3; }
+  }
+}
